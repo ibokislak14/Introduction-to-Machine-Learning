@@ -53,4 +53,16 @@ for name, model in models.items():
     print(f"  Recall Score    : {recall_score_value:.4f}")
     print(f"  Precision Score : {precision_score_value:.4f}")
     print("-" * 40)
+#GridSearch ile en iyi parametre kombinasyonunu bulma
+param_grid = {
+    'n_neighbors': [3, 5, 7, 9, 11],
+    'weights': ['uniform', 'distance'],
+    'metric': ['euclidean', 'manhattan']
+}
+knn=KNeighborsClassifier()
+grid=GridSearchCV(knn , param_grid=param_grid,cv=5,scoring="accuracy")
 
+grid.fit(XTrainScaled,yTrain)
+
+print(f"EN iyi parametre: {grid.best_params_}")
+print(f"EN iyi skor: {grid.best_score_}")
